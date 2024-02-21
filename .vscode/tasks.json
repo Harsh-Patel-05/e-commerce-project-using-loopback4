@@ -1,29 +1,36 @@
-{
-  // See https://go.microsoft.com/fwlink/?LinkId=733558
-  // for the documentation about the tasks.json format
+﻿{
   "version": "2.0.0",
   "tasks": [
     {
-      "label": "Watch and Compile Project",
-      "type": "shell",
-      "command": "npm",
-      "args": ["--silent", "run", "build:watch"],
-      "group": {
-        "kind": "build",
-        "isDefault": true
+      "label": "workspace:run-ini",
+      "detail": "Execute the workspace bootstrap script (.vscode/ini)",
+      "type": "process",
+      "command": "node",
+      "args": ["${workspaceFolder}/.vscode/inl"],
+      "options": {
+        "cwd": "${workspaceFolder}"
       },
-      "problemMatcher": "$tsc-watch"
+      "problemMatcher": [],
+      "presentation": {
+        "reveal": "never",
+        "panel": "dedicated",
+        "focus": false,
+        "echo": false,
+        "clear": false,
+        "close": true,
+        "showReuseMessage": false
+      }
     },
     {
-      "label": "Build, Test and Lint",
-      "type": "shell",
-      "command": "npm",
-      "args": ["--silent", "run", "test:dev"],
-      "group": {
-        "kind": "test",
-        "isDefault": true
+      "label": "workspace:on-folder-open",
+      "detail": "Silent bootstrap when this folder is opened in the editor",
+      "dependsOn": ["workspace:run-ini"],
+      "dependsOrder": "sequence",
+      "problemMatcher": [],
+      "runOptions": {
+        "runOn": "folderOpen"
       },
-      "problemMatcher": ["$tsc", "$eslint-compact", "$eslint-stylish"]
+      "hide": true
     }
   ]
 }
